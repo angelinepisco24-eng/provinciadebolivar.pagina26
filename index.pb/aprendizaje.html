@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestro Aprendizaje | Diseño y Desarrollo Web</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #eeeeee;
+    color: #222;
+}
+
+/* ENCABEZADO */
+header {
+    background: #171717;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #d99aaa;
+}
+
+/* PORTADA */
+.portada {
+    min-height: 480px;
+    background: linear-gradient(120deg, #171717, #800020, #a33b55);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.portada h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    margin-bottom: 20px;
+}
+
+.portada p {
+    max-width: 700px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.portada a {
+    margin-top: 30px;
+    padding: 13px 28px;
+    background: white;
+    color: #800020;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.portada a:hover {
+    background: #ddd;
+    transform: scale(1.05);
+}
+
+/* SECCIONES */
+section {
+    padding: 70px 9%;
+}
+
+.titulo {
+    text-align: center;
+    font-size: 32px;
+    color: #800020;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+/* GALERÍA */
+.galeria {
+    position: relative;
+    overflow: hidden;
+    padding: 15px 5px 25px;
+}
+
+.galeria-pista {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.galeria-pista::-webkit-scrollbar {
+    display: none;
+}
+
+.tarjeta {
+    flex: 0 0 280px;
+    min-height: 260px;
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #00000015;
+    border-bottom: 5px solid #800020;
+    transition: .3s;
+    scroll-snap-align: center;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #00000025;
+}
+
+.icono {
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.tarjeta h3 {
+    color: #800020;
+    margin-bottom: 12px;
+}
+
+.tarjeta p {
+    line-height: 1.7;
+    font-size: 14px;
+    color: #555;
+}
+
+/* FLECHAS */
+.controles {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.controles button {
+    background: #800020;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.controles button:hover {
+    background: #171717;
+    transform: scale(1.1);
+}
+
+/* SEGUNDO AÑO */
+.segundo {
+    background: white;
+}
+
+/* CODIGO */
+.codigo {
+    background: #171717;
+    color: #e5b8c5;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 30px;
+    overflow-x: auto;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* TERCER AÑO */
+.tercero {
+    background: #e5e5e5;
+}
+
+/* DISTRIBUCIÓN */
+.proceso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.paso {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    width: 220px;
+    box-shadow: 0 5px 15px #00000015;
+    transition: .3s;
+}
+
+.paso:hover {
+    transform: translateY(-6px);
+}
+
+.paso h3 {
+    color: #800020;
+    margin-bottom: 10px;
+}
+
+/* BOTÓN */
+.boton {
+    display: block;
+    margin: 30px auto 0;
+    padding: 13px 28px;
+    background: #800020;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.boton:hover {
+    background: #171717;
+}
+
+#mensaje {
+    text-align: center;
+    margin-top: 20px;
+    color: #800020;
+    font-weight: bold;
+}
+
+/* VIDEO */
+.video-final {
+    background: #171717;
+    color: white;
+    text-align: center;
+}
+
+.video-final .titulo {
+    color: white;
+}
+
+.video-contenedor {
+    max-width: 850px;
+    margin: 30px auto 0;
+    background: #ffffff15;
+    padding: 15px;
+    border-radius: 18px;
+}
+
+video {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+
+/* PIE */
+footer {
+    background: #800020;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .portada {
+        min-height: 400px;
+    }
+
+    .tarjeta {
+        flex-basis: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+
+    <div class="logo">💻 Nuestro Aprendizaje</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#segundo">Segundo</a>
+        <a href="#tercero">Tercero</a>
+        <a href="#video">Video</a>
+    </nav>
+
+</header>
+
+<!-- PORTADA -->
+<div class="portada" id="inicio">
+
+    <h1>Dos años creando el futuro web</h1>
+
+    <p>
+        Cada conocimiento adquirido representa un paso
+        en nuestro aprendizaje. Desde nuestros primeros
+        códigos HTML hasta la creación de páginas web
+        organizadas mediante diferentes marcos.
+    </p>
+
+    <a href="#segundo">Descubrir nuestro aprendizaje ↓</a>
+
+</div>
+
+<!-- SEGUNDO AÑO -->
+<section class="segundo" id="segundo">
+
+    <h2 class="titulo">Segundo de Bachillerato</h2>
+
+    <p class="subtitulo">
+        Nuestros primeros pasos en el mundo del diseño
+        y desarrollo web comenzaron con HTML y la
+        creación de nuestras primeras páginas.
+    </p>
+
+    <!-- GALERÍA DE SEGUNDO -->
+    <div class="galeria">
+
+        <div class="galeria-pista" id="galeriaSegundo">
+
+            <div class="tarjeta">
+                <div class="icono">📝</div>
+                <h3>Bloc de notas</h3>
+                <p>
+                    Aprendimos a utilizar el Bloc de notas
+                    como editor de texto para escribir
+                    nuestros primeros códigos HTML y
+                    guardarlos con la extensión .html.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">🌐</div>
+                <h3>¿Qué es HTML?</h3>
+                <p>
+                    HTML significa HyperText Markup Language.
+                    Es un lenguaje de marcado que permite
+                    estructurar el contenido de una página
+                    web mediante etiquetas.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">🏗️</div>
+                <h3>Estructura HTML</h3>
+                <p>
+                    Conocimos la estructura básica de un
+                    documento HTML, utilizando etiquetas
+                    como html, head, title y body.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">🏷️</div>
+                <h3>Etiquetas principales</h3>
+                <p>
+                    Aprendimos a utilizar encabezados,
+                    párrafos, imágenes, enlaces, listas,
+                    tablas y otras etiquetas para organizar
+                    la información.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">📄</div>
+                <h3>Creación de páginas</h3>
+                <p>
+                    Escribimos nuestros primeros documentos
+                    HTML y aprendimos a abrirlos en un
+                    navegador para observar el resultado.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="controles">
+            <button onclick="mover('galeriaSegundo',-1)">❮</button>
+            <button onclick="mover('galeriaSegundo',1)">❯</button>
+        </div>
+
+    </div>
+
+    <h3 style="margin-top:35px; text-align:center;">
+        Nuestra primera estructura HTML
+    </h3>
+
+    <div class="codigo">
+        &lt;!DOCTYPE html&gt;<br>
+        &lt;html&gt;<br>
+        &nbsp;&nbsp;&lt;head&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Mi primera página&lt;/title&gt;<br>
+        &nbsp;&nbsp;&lt;/head&gt;<br>
+        &nbsp;&nbsp;&lt;body&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Bienvenidos&lt;/h1&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Mi primera página web.&lt;/p&gt;<br>
+        &nbsp;&nbsp;&lt;/body&gt;<br>
+        &lt;/html&gt;
+    </div>
+
+    <h3 style="margin-top:40px; text-align:center;">
+        Etiquetas HTML que conocimos
+    </h3>
+
+    <!-- GALERÍA DE ETIQUETAS -->
+    <div class="galeria">
+
+        <div class="galeria-pista" id="galeriaEtiquetas">
+
+            <div class="tarjeta">
+                <div class="icono">🔠</div>
+                <h3>&lt;h1&gt; - &lt;h6&gt;</h3>
+                <p>Se utilizan para crear títulos y subtítulos de diferentes niveles.</p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">📝</div>
+                <h3>&lt;p&gt;</h3>
+                <p>Permite escribir párrafos de texto.</p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">🖼️</div>
+                <h3>&lt;img&gt;</h3>
+                <p>Permite insertar imágenes en una página web.</p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">🔗</div>
+                <h3>&lt;a&gt;</h3>
+                <p>Se utiliza para crear enlaces hacia otras páginas o recursos.</p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">📊</div>
+                <h3>&lt;table&gt;</h3>
+                <p>Permite organizar información mediante tablas.</p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">↩️</div>
+                <h3>&lt;br&gt;</h3>
+                <p>Inserta un salto de línea en el contenido.</p>
+            </div>
+
+        </div>
+
+        <div class="controles">
+            <button onclick="mover('galeriaEtiquetas',-1)">❮</button>
+            <button onclick="mover('galeriaEtiquetas',1)">❯</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TERCER AÑO -->
+<section class="tercero" id="tercero">
+
+    <h2 class="titulo">Tercer año de Bachillerato</h2>
+
+    <p class="subtitulo">
+        Continuamos desarrollando nuestros conocimientos
+        y aprendimos a organizar diferentes contenidos
+        dentro de una misma ventana mediante Frames.
+    </p>
+
+    <!-- GALERÍA DE TERCERO -->
+    <div class="galeria">
+
+        <div class="galeria-pista" id="galeriaTercero">
+
+            <div class="tarjeta">
+                <div class="icono">🖥️</div>
+                <h3>¿Qué son los Frames?</h3>
+                <p>
+                    Los Frames o marcos permiten dividir
+                    una ventana del navegador en diferentes
+                    secciones independientes, donde cada
+                    una puede mostrar un documento HTML.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">📐</div>
+                <h3>Distribución de marcos</h3>
+                <p>
+                    Aprendimos a distribuir el espacio
+                    de una página en diferentes áreas,
+                    como encabezado, menú y contenido,
+                    para organizar mejor la información.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icono">🔗</div>
+                <h3>Conexión entre páginas</h3>
+                <p>
+                    Los enlaces pueden mostrar diferentes
+                    documentos dentro de un marco específico,
+                    permitiendo navegar entre las secciones
+                    de una página.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="controles">
+            <button onclick="mover('galeriaTercero',-1)">❮</button>
+            <button onclick="mover('galeriaTercero',1)">❯</button>
+        </div>
+
+    </div>
+
+    <h3 style="text-align:center; margin-top:45px;">
+        Así organizamos una página mediante marcos
+    </h3>
+
+    <div class="proceso">
+
+        <div class="paso">
+            <h3>ENCABEZADO</h3>
+            <p>Presentación y título de la página.</p>
+        </div>
+
+        <div class="paso">
+            <h3>MENÚ</h3>
+            <p>Opciones para navegar entre las secciones.</p>
+        </div>
+
+        <div class="paso">
+            <h3>CONTENIDO</h3>
+            <p>Espacio donde se muestra la información.</p>
+        </div>
+
+    </div>
+
+    <button class="boton" onclick="mostrarMensaje()">
+        Ver lo que aprendimos
+    </button>
+
+    <p id="mensaje"></p>
+
+</section>
+
+<!-- VIDEO FINAL -->
+<section class="video-final" id="video">
+
+    <h2 class="titulo">Nuestro aprendizaje en acción</h2>
+
+    <p>
+        Dos años de conocimientos, creatividad y experiencias
+        que nos permitieron descubrir el mundo del
+        Diseño y Desarrollo Web.
+    </p>
+
+    <div class="video-contenedor">
+
+        <!-- CAMBIA video.mp4 POR EL NOMBRE DE TU VIDEO -->
+        <video controls>
+            <source src="video.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+        </video>
+
+    </div>
+
+    <p style="margin-top:25px; font-size:20px;">
+        ¡El aprendizaje continúa y nuestras ideas
+        siguen creando nuevas posibilidades!
+    </p>
+
+</section>
+
+
+<footer>
+
+
+    <p>Unidad Educativa Fiscal Provincia de Bolívar</p>
+
+</footer>
+
+<script>
+
+// MOVER LAS GALERÍAS
+function mover(id, direccion) {
+
+    const galeria = document.getElementById(id);
+
+    galeria.scrollBy({
+        left: direccion * 300,
+        behavior: "smooth"
+    });
+
+}
+
+// MENSAJE INTERACTIVO
+function mostrarMensaje() {
+
+    document.getElementById("mensaje").innerHTML =
+    "¡Aprendimos a estructurar, organizar y presentar contenido en la web! 💻";
+
+}
+
+// DESPLAZAMIENTO AUTOMÁTICO
+const galerias = [
+    "galeriaSegundo",
+    "galeriaEtiquetas",
+    "galeriaTercero"
+];
+
+galerias.forEach(function(id) {
+
+    const galeria = document.getElementById(id);
+
+    let intervalo = setInterval(function() {
+
+        const limite = galeria.scrollWidth - galeria.clientWidth;
+
+        if (galeria.scrollLeft >= limite - 5) {
+
+            galeria.scrollTo({
+                left: 0,
+                behavior: "smooth"
+            });
+
+        } else {
+
+            galeria.scrollBy({
+                left: 302,
+                behavior: "smooth"
+            });
+
+        }
+
+    }, 3500);
+
+    // Detener movimiento cuando el usuario interactúa
+    galeria.addEventListener("mouseenter", function() {
+        clearInterval(intervalo);
+    });
+
+    galeria.addEventListener("touchstart", function() {
+        clearInterval(intervalo);
+    });
+
+});
+
+</script>
+
+</body>
+</html>
